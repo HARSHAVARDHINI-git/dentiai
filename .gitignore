@@ -1,0 +1,37 @@
+# Secrets
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Dependencies and generated builds
+node_modules/
+dist/
+build/
+coverage/
+backend/venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Local databases and runtime files
+*.sqlite3
+*.sqlite3-journal
+backend/media/
+backend/staticfiles/
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini

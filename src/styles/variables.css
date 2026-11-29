@@ -1,0 +1,220 @@
+:root {
+  /* Brand Color Palette: Teal, Turquoise, Royal Purple, White, Soft Blue */
+  --teal-primary: #0d9488;
+  --teal-light: #14b8a6;
+  --teal-dark: #0f766e;
+  --teal-subtle: #f0fdfa;
+  --teal-glow: rgba(13, 148, 136, 0.25);
+
+  --turquoise-primary: #06b6d4;
+  --turquoise-light: #22d3ee;
+  --turquoise-dark: #0891b2;
+  --turquoise-glow: rgba(6, 182, 212, 0.25);
+
+  --purple-primary: #7c3aed;
+  --purple-light: #8b5cf6;
+  --purple-dark: #6d28d9;
+  --purple-subtle: #f5f3ff;
+  --purple-glow: rgba(124, 58, 237, 0.25);
+
+  --blue-soft: #e0f2fe;
+  --blue-accent: #38bdf8;
+  --blue-deep: #0284c7;
+
+  /* Surfaces & Backgrounds - Light Mode */
+  --white: #ffffff;
+  --off-white: #f8fafc;
+  --card-bg: #ffffff;
+  --card-border: rgba(226, 232, 240, 0.85);
+  --card-glass: rgba(255, 255, 255, 0.85);
+  --card-glass-hover: rgba(255, 255, 255, 0.95);
+  --card-inner-bg: #f8fafc;
+  --dropdown-bg: #ffffff;
+  --input-bg: #ffffff;
+
+  /* Text Colors - Light Mode */
+  --text-main: #0f172a;       /* Dark navy / black for main headings and titles */
+  --text-body: #334155;       /* Dark gray for normal text */
+  --text-muted: #64748b;      /* Medium gray for secondary text */
+  --text-light: #94a3b8;      /* Light gray for subtle labels */
+  --text-inverse: #ffffff;    /* White text for gradient/solid colored buttons */
+
+  /* Anatomy Explorer specific */
+  --anatomy-panel-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 253, 250, 0.8) 100%);
+  --anatomy-card-bg: #ffffff;
+  --anatomy-note-bg: #f8fafc;
+  --anatomy-pill-bg: #ffffff;
+  --anatomy-enamel: #0284c7;
+  --anatomy-enamel-bg: rgba(2, 132, 199, 0.12);
+  --anatomy-dentin: #b45309;
+  --anatomy-dentin-bg: rgba(180, 83, 9, 0.12);
+  --anatomy-pulp: #e11d48;
+  --anatomy-pulp-bg: rgba(225, 29, 72, 0.12);
+  --anatomy-cementum: #7c3aed;
+  --anatomy-cementum-bg: rgba(124, 58, 237, 0.12);
+  --anatomy-bone: #059669;
+  --anatomy-bone-bg: rgba(5, 150, 105, 0.12);
+
+  /* Role Selection Cards */
+  --role-card-learner: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 253, 250, 0.8) 100%);
+  --role-card-patient: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 243, 255, 0.8) 100%);
+  --role-card-doctor: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(236, 254, 255, 0.85) 100%);
+
+  /* Status Colors */
+  --success: #10b981;
+  --success-subtle: #ecfdf5;
+  --warning: #f59e0b;
+  --warning-subtle: #fffbeb;
+  --error: #ef4444;
+  --error-subtle: #fef2f2;
+  --info: #3b82f6;
+  --info-subtle: #eff6ff;
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(135deg, #0d9488 0%, #06b6d4 50%, #7c3aed 100%);
+  --gradient-hero: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 50%, #f5f3ff 100%);
+  --gradient-card: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 253, 250, 0.7) 100%);
+  --gradient-purple: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+  --gradient-teal: linear-gradient(135deg, #0d9488 0%, #14b8a6 100%);
+  --gradient-mesh: radial-gradient(at 0% 0%, rgba(13, 148, 136, 0.15) 0px, transparent 50%),
+                    radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.15) 0px, transparent 50%),
+                    radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.15) 0px, transparent 50%);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(13, 148, 136, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(124, 58, 237, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 25px rgba(13, 148, 136, 0.3);
+  --shadow-purple-glow: 0 0 25px rgba(124, 58, 237, 0.3);
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Typography & Scaling */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-scale: 1;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Accessibility: Font Size Adjustments */
+html[data-font-size="medium"] {
+  --font-scale: 1.15;
+  font-size: 115%;
+}
+
+html[data-font-size="large"] {
+  --font-scale: 1.3;
+  font-size: 130%;
+}
+
+/* Accessibility: High Contrast Mode */
+html[data-contrast="high"] {
+  --teal-primary: #005a50;
+  --teal-dark: #003832;
+  --teal-subtle: #ffffff;
+  --purple-primary: #4c1d95;
+  --card-bg: #ffffff;
+  --card-border: #000000;
+  --card-glass: #ffffff;
+  --text-main: #000000;
+  --text-body: #000000;
+  --text-muted: #1e293b;
+  --off-white: #ffffff;
+  --shadow-md: 0 0 0 2px #000000;
+  --shadow-lg: 0 0 0 3px #000000;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   DARK THEME: Explicit high-contrast white headings, light gray body text,
+   muted gray secondary text, and dark card surfaces
+   ═══════════════════════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  /* Brand Accents adjusted for dark surfaces */
+  --teal-primary: #14b8a6;
+  --teal-light: #2dd4bf;
+  --teal-dark: #2dd4bf;       /* High-contrast bright teal for dark mode text */
+  --teal-subtle: rgba(20, 184, 166, 0.15);
+  --teal-glow: rgba(20, 184, 166, 0.35);
+
+  --turquoise-primary: #22d3ee;
+  --turquoise-dark: #67e8f9;   /* High-contrast turquoise */
+  --turquoise-glow: rgba(34, 211, 238, 0.3);
+
+  --purple-primary: #a78bfa;
+  --purple-light: #c4b5fd;
+  --purple-dark: #c4b5fd;      /* High-contrast bright purple for dark mode text */
+  --purple-subtle: rgba(167, 139, 250, 0.15);
+  --purple-glow: rgba(167, 139, 250, 0.3);
+
+  --blue-soft: rgba(12, 74, 110, 0.4);
+  --blue-accent: #38bdf8;
+  --blue-deep: #7dd3fc;
+
+  /* Surfaces & Backgrounds - Dark Mode */
+  --white: #1e293b;            /* Dark surface for components expecting white surface in light mode */
+  --off-white: #0b1120;        /* Deep slate background */
+  --card-bg: #1e293b;          /* Dark card surface (Slate 800) */
+  --card-border: rgba(71, 85, 105, 0.6);
+  --card-glass: rgba(30, 41, 59, 0.85);
+  --card-glass-hover: rgba(51, 65, 85, 0.95);
+  --card-inner-bg: #0f172a;    /* Slate 900 for nested boxes / callouts */
+  --dropdown-bg: #1e293b;
+  --input-bg: #0f172a;
+
+  /* Text Colors - Dark Mode Requirements:
+     - Main headings: White
+     - Normal text: Light gray
+     - Secondary text: Muted gray */
+  --text-main: #ffffff;        /* Pure white for headings and main titles */
+  --text-body: #e2e8f0;        /* Light gray for normal paragraphs / descriptions */
+  --text-muted: #94a3b8;       /* Muted gray for secondary text and labels */
+  --text-light: #64748b;       /* Subtle gray for timestamps / minor details */
+  --text-inverse: #ffffff;     /* Buttons with gradient still use white text */
+
+  /* Anatomy Explorer in Dark Mode */
+  --anatomy-panel-bg: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.9) 100%);
+  --anatomy-card-bg: #1e293b;
+  --anatomy-note-bg: #0f172a;
+  --anatomy-pill-bg: #0f172a;
+  --anatomy-enamel: #38bdf8;
+  --anatomy-enamel-bg: rgba(56, 189, 248, 0.18);
+  --anatomy-dentin: #fbbf24;
+  --anatomy-dentin-bg: rgba(251, 191, 36, 0.18);
+  --anatomy-pulp: #fb7185;
+  --anatomy-pulp-bg: rgba(251, 113, 133, 0.18);
+  --anatomy-cementum: #c4b5fd;
+  --anatomy-cementum-bg: rgba(196, 181, 253, 0.18);
+  --anatomy-bone: #34d399;
+  --anatomy-bone-bg: rgba(52, 211, 153, 0.18);
+
+  /* Role Selection Cards in Dark Mode */
+  --role-card-learner: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(4, 47, 46, 0.6) 100%);
+  --role-card-patient: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(46, 16, 101, 0.6) 100%);
+  --role-card-doctor: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(8, 51, 68, 0.6) 100%);
+
+  /* Status Colors in Dark Mode */
+  --success-subtle: rgba(16, 185, 129, 0.15);
+  --warning-subtle: rgba(245, 158, 11, 0.15);
+  --error-subtle: rgba(239, 68, 68, 0.15);
+  --info-subtle: rgba(59, 130, 246, 0.15);
+
+  /* Gradients - Dark Mode */
+  --gradient-hero: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #1e1b4b 100%);
+  --gradient-card: linear-gradient(135deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.85) 100%);
+
+  /* Shadows in Dark Mode */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6);
+}

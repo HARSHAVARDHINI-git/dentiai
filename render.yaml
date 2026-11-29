@@ -1,0 +1,25 @@
+# DentiAI Backend — Render.com deployment spec
+# Reference: https://render.com/docs/yaml-spec
+
+services:
+  - type: web
+    name: dentiai-backend
+    runtime: python
+    region: oregon
+    plan: free
+    rootDir: backend
+    buildCommand: "./build.sh"
+    startCommand: "python -m daphne -b 0.0.0.0 -p $PORT denti_backend.asgi:application"
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DB_ENGINE
+        value: "sqlite"
+      - key: OLLAMA_BASE_URL
+        value: "http://127.0.0.1:11434"
+      - key: OLLAMA_TIMEOUT_SECONDS
+        value: "25"
+      - key: PYTHON_VERSION
+        value: "3.11.0"
