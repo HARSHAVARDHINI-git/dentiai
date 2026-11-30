@@ -575,7 +575,8 @@ def call_ollama_api(message, mode='learner', depth='simple', language='en', hist
         return None
 
     model = os.getenv('OLLAMA_MODEL', 'llama3.2:1b').strip()
-    timeout = min(int(os.getenv('OLLAMA_TIMEOUT_SECONDS', '25')), 45)  # Cap timeout for responsive UI
+    timeout = min(int(os.getenv('OLLAMA_TIMEOUT_SECONDS', '35')), 50)  # Cap timeout for responsive UI
+    max_tokens = 400 if depth == 'detailed' else 250
 
     system_prompt = _build_system_instruction(mode, depth, language)
     messages = [{'role': 'system', 'content': system_prompt}]
@@ -594,7 +595,7 @@ def call_ollama_api(message, mode='learner', depth='simple', language='en', hist
         'options': {
             'temperature': 0.7,
             'top_p': 0.9,
-            'num_predict': 1024,
+            'num_predict': max_tokens,
         }
     }
 
