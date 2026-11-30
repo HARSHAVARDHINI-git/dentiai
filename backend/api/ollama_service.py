@@ -393,6 +393,40 @@ def get_grounded_response(message, mode='learner', depth='simple', language='en'
     """Returns a high-quality clinical response from the grounded knowledge base."""
     topic = _match_dental_topic(message)
     if not topic:
+        text_lower = (message or '').lower().strip()
+        greetings = ['hi', 'hello', 'hey', 'good morning', 'good afternoon', 'good evening', 'who are you', 'what is this', 'help']
+        if any(text_lower == g or text_lower.startswith(g + ' ') or text_lower.startswith(g + '!') or text_lower.startswith(g + '?') for g in greetings):
+            if language == 'ta':
+                greet_text = (
+                    "### 👋 வணக்கம்! நான் DentiBot\n\n"
+                    "நான் உங்கள் பல் மற்றும் வாய்வழி சுகாதார AI வழிகாட்டி.\n\n"
+                    "நீங்கள் என்னிடம் பல் சொத்தை, பற்கூச்சம், பல் ஈறு பாதுகாப்பு, ஃப்ளூரைடு நன்மைகள் அல்லது பல் துலக்கும் முறைகள் பற்றி கேட்கலாம்!"
+                )
+            elif language == 'hi':
+                greet_text = (
+                    "### 👋 नमस्ते! मैं DentiBot हूँ\n\n"
+                    "मैं आपका ओरल हेल्थ और डेंटल AI सहायक हूँ।\n\n"
+                    "आप मुझसे कैविटी, दांत दर्द, मसूड़ों की देखभाल, फ्लोराइड और दांतों की स्वच्छता से संबंधित कोई भी प्रश्न पूछ सकते हैं!"
+                )
+            else:
+                greet_text = (
+                    "### 👋 Hello! I'm DentiBot\n\n"
+                    "I am your AI oral health tutor and clinical assistant.\n\n"
+                    "I can help you with:\n"
+                    "- 🦷 **Dental Science & Anatomy** (enamel demineralization, dentin, fluoride kinetics, oral pH)\n"
+                    "- 🩺 **Symptoms & Clinical Triage** (toothache, gum sensitivity, cavities, bleeding gums)\n"
+                    "- 🪥 **Hygiene & Prevention** (45° Bass brushing technique, interdental flossing, routine planning)\n"
+                    "- 🏥 **Clinic Navigation** (finding dental clinics & booking appointments)"
+                )
+            return {
+                'content': greet_text,
+                'citations': DEFAULT_CITATIONS,
+                'suggested_action': 'Explore dental lessons' if mode == 'learner' else 'Find a clinic',
+                'action_link': '/lessons' if mode == 'learner' else '/clinics',
+                'configured': True,
+                'provider': 'DentiBot Assistant',
+            }
+
         topic = 'cavity'  # General dental fallback
 
     topic_data = DENTAL_TOPICS.get(topic, {})
@@ -453,9 +487,9 @@ def _build_system_instruction(mode='learner', depth='simple', language='en'):
         f"Language: Respond in {lang_name}.\n"
         f"Depth: {depth_desc}\n"
         "Guidelines:\n"
-        "1. Strictly focus on dentistry, oral health, dental anatomy, and hygiene.\n"
+        "1. Your primary specialty and expertise is dental health, oral anatomy, and clinical hygiene. You can also answer general questions, greetings, everyday inquiries, nutrition, and general science helpfully and courteously, connecting them back to oral health and dental well-being whenever relevant.\n"
         "2. If symptoms suggest emergency (facial swelling, fever, difficulty breathing/swallowing), immediately emphasize urgent professional care.\n"
-        "3. Never provide definitive diagnosis; provide educational guidance.\n"
+        "3. Provide educational, evidence-based guidance rather than definitive clinical diagnoses.\n"
         "4. Format cleanly using Markdown with headings, bullet points, and bold text."
     )
 
