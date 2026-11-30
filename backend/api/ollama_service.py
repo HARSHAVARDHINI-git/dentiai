@@ -533,9 +533,13 @@ def call_gemini_api(message, mode='learner', depth='simple', language='en', hist
 def call_ollama_api(message, mode='learner', depth='simple', language='en', history=None):
     """
     Calls locally running Ollama instance via HTTP.
-    Uses reasonable timeout so client does not hang indefinitely.
+    Uses fast connection timeout (1.5s) so cloud deployments or offline setups
+    transition immediately to the Grounded Clinical Base without causing proxy 502 timeouts.
     """
-    base_url = os.getenv('OLLAMA_BASE_URL', 'http://127.0.0.1:11434').rstrip('/')
+    base_url = os.getenv('OLLAMA_BASE_URL', 'http://127.0.0.1:11434').strip().rstrip('/')
+    if not base_url:
+        return None
+
     model = os.getenv('OLLAMA_MODEL', 'llama3.2:1b').strip()
     timeout = min(int(os.getenv('OLLAMA_TIMEOUT_SECONDS', '25')), 45)  # Cap timeout for responsive UI
 
@@ -561,7 +565,9 @@ def call_ollama_api(message, mode='learner', depth='simple', language='en', hist
     }
 
     try:
-        res = requests.post(f"{base_url}/api/chat", json=payload, timeout=timeout)
+        # Use (connect_timeout=1.5s, read_timeout=timeout)
+        # Prevents hanging on closed ports in cloud deployments
+        res = requests.post(f"{base_url}/api/chat", json=payload, timeout=(1.5, timeout))
         if res.status_code == 200:
             data = res.json()
             content = ''

@@ -24,7 +24,7 @@ services:
       - key: DB_ENGINE
         value: "sqlite"
       - key: OLLAMA_BASE_URL
-        value: "http://127.0.0.1:11434"
+        value: ""
       - key: OLLAMA_TIMEOUT_SECONDS
         value: "25"
       - key: PYTHON_VERSION
