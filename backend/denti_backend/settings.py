@@ -25,7 +25,10 @@ ALLOWED_HOSTS_ENV = os.getenv('DJANGO_ALLOWED_HOSTS', '').strip()
 if ALLOWED_HOSTS_ENV:
     ALLOWED_HOSTS = [h.strip() for h in ALLOWED_HOSTS_ENV.split(',') if h.strip()]
 else:
-    ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com', '.vercel.app', '.netlify.app']
+    ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com', '.vercel.app', '.netlify.app', '.trycloudflare.com']
+
+if 'testserver' not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append('testserver')
 
 # Application definition
 INSTALLED_APPS = [
@@ -211,6 +214,7 @@ CORS_ALLOWED_ORIGIN_REGEXES = [
     r'^https://.*\.vercel\.app$',
     r'^https://.*\.netlify\.app$',
     r'^https://.*\.onrender\.com$',
+    r'^https://.*\.trycloudflare\.com$',
     r'^http://localhost:\d+$',
     r'^http://127\.0\.0\.1:\d+$',
 ]
@@ -223,6 +227,7 @@ else:
         'https://*.vercel.app',
         'https://*.netlify.app',
         'https://*.onrender.com',
+        'https://*.trycloudflare.com',
     ]
 
 # ---------------------------------------------------------------------------
