@@ -1,12 +1,11 @@
 {
-  "_comment": "UPDATE the destination URLs below with your actual Render backend URL after deploying",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://dentiai-backend.onrender.com/api/:path*"
+      "destination": "https://dentiai.onrender.com/api/:path*"
     },
     {
       "source": "/((?!api|_next|.*\\..*).*)",
